@@ -35,6 +35,15 @@
   ],
   "recent_repos": [
     {
+      "name": "napaincu.github.io",
+      "full_name": "napaincu/napaincu.github.io",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/napaincu/napaincu.github.io",
+      "updated_at": "2026-12-05"
+    },
+    {
       "name": "luboblu.github.io",
       "full_name": "luboblu/luboblu.github.io",
       "description": "My Resume",
@@ -51,15 +60,6 @@
       "stars": 0,
       "url": "https://github.com/luboblu/taai2026-dispatch",
       "updated_at": "2026-11-11"
-    },
-    {
-      "name": "napaincu.github.io",
-      "full_name": "napaincu/napaincu.github.io",
-      "description": "",
-      "language": "Vue",
-      "stars": 0,
-      "url": "https://github.com/napaincu/napaincu.github.io",
-      "updated_at": "2026-11-10"
     },
     {
       "name": "bankaccount",
@@ -125,5 +125,5 @@
       "updated_at": "2026-07-21"
     }
   ],
-  "updated_at": "2026-11-30"
+  "updated_at": "2026-12-07"
 }
