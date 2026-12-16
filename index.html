@@ -34,7 +34,7 @@
       content="https://luboblu.github.io/assets/images/bob_photo.png"
     />
 
-    <title>BobLu Resume</title>
+    <title>Hsin-Ting Lu · 盧信廷 | Research &amp; Projects</title>
 
     <!-- Bootstrap 5 -->
     <link
@@ -49,16 +49,16 @@
     <!-- Google Fonts -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Alice|Open+Sans:400,300,700"
+      href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&amp;display=swap"
     />
     <!-- Custom styles -->
-    <link rel="stylesheet" href="assets/css/styles-updated.css?v=20261217-seminar-grid" />
+    <link rel="stylesheet" href="assets/css/styles-updated.css?v=20261217-profile" />
     <link rel="stylesheet" href="assets/css/smu-gallery.css" />
+    <link rel="stylesheet" href="assets/css/profile.css?v=20261217-profile" />
 
     <!-- i18next -->
-    <script src="https://unpkg.com/i18next@21.6.16/dist/umd/i18next.min.js"></script>
-    <script src="https://unpkg.com/jquery@3.7.1/dist/jquery.min.js"></script>
-    <script src="https://unpkg.com/jquery-i18next/dist/umd/jquery-i18next.min.js"></script>
+    <script defer src="https://unpkg.com/i18next@21.6.16/dist/umd/i18next.min.js"></script>
+    <script defer src="https://unpkg.com/jquery@3.7.1/dist/jquery.min.js"></script>
 
     <style>
       .github-profile-btn {
@@ -128,35 +128,8 @@
     <!-- 滾動進度條 -->
     <div class="scroll-indicator"></div>
 
-    <header id="header">
-      <div id="head">
-        <h1 id="logo" class="text-center">
-          <img
-            class="img-circle"
-            src="assets/images/bob_photo.png"
-            alt="Hsin-Ting Lu 個人照片"
-            loading="lazy"
-          />
-          <span class="title" data-i18n="header.title">Hsin-Ting Lu</span>
-          <span class="tagline" data-i18n="header.tagline">
-            Institute of Information Management, National Taipei University
-            <br />
-            <a
-              href="/cdn-cgi/l/email-protection#0d657e64637964636a61786f626f4d6a606c6461236e6260"
-              aria-label="寄送電子郵件給 Hsin-Ting Lu"
-              ><span
-                class="__cf_email__"
-                data-cfemail="7a120913140e13141d160f1815183a1d171b131654191517"
-                >[email&#160;protected]</span
-              ></a
-            >
-          </span>
-        </h1>
-      </div>
-
-      <!-- 🚀 新的現代化導覽列 -->
       <nav
-        class="navbar navbar-expand-lg index-navbar"
+        class="navbar navbar-expand-xl index-navbar"
         role="navigation"
         aria-label="主要導航"
         id="mainNavbar"
@@ -165,12 +138,10 @@
           <!-- 🏠 左側：首頁品牌按鈕 -->
           <a
             class="navbar-brand"
-            href="#"
-            onclick="scrollToTop()"
+            href="#header"
             aria-label="返回首頁"
           >
-            <i class="fas fa-home me-2"></i>
-            <span data-i18n="nav.home">首頁 Home</span>
+            <span class="monogram">HL</span> Hsin-Ting Lu
           </a>
 
           <!-- 漢堡按鈕 -->
@@ -267,61 +238,30 @@
           </div>
         </div>
       </nav>
+
+    <header id="header">
+      <div class="container profile">
+        <div class="profile-copy">
+          <p class="profile-role" data-i18n="header.role">Research Assistant · IFIT Lab</p>
+          <h1>Hsin-Ting Lu <span lang="zh-TW">盧信廷</span></h1>
+          <p class="profile-intro" data-i18n="main.intro">Graduate Institute of Information Management, National Taipei University · <a href="https://www.aifitesg.org/">IFIT Lab</a></p>
+          <div class="profile-actions">
+            <a href="#seminar"><i class="fas fa-book-open" aria-hidden="true"></i><span data-i18n="nav.seminar">Presentations</span></a>
+            <a href="#recentworks"><i class="fas fa-layer-group" aria-hidden="true"></i><span data-i18n="nav.projects">Projects</span></a>
+          </div>
+          <a class="profile-mail" href="mailto:hsintinglubob@gmail.com"><i class="far fa-envelope" aria-hidden="true"></i> hsintinglubob@gmail.com</a>
+        </div>
+        <div class="portrait"><img src="assets/images/bob_photo.png" alt="Hsin-Ting Lu" width="512" height="512" fetchpriority="high" /></div>
+      </div>
+      <div class="milestone" hidden>
+        <span data-i18n="header.countdown">Graduation countdown</span>
+        <time datetime="2026-12-31">2026.12.31</time>
+        <strong id="days-left"></strong>
+      </div>
     </header>
 
-    <main id="main" role="main">
+    <main id="main" tabindex="-1">
       <div class="container">
-        <!-- Intro 區塊 -->
-        <section class="row section topspace" aria-label="個人簡介" id="intro">
-          <div class="col-md-12">
-            <p class="lead text-center text-muted" data-i18n="main.intro">
-              I am currently studying at the Graduate Institute of Information
-              Management, Taipei University, and working as a research assistant
-              at the
-              <a
-                href="https://www.aifitesg.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ifit-link"
-                ><strong
-                  >Intelligent Financial Innovation Technology Lab (IFIT
-                  Lab)</strong
-                ></a
-              >.
-            </p>
-            <!-- 🎓 畢業倒數計時器 -->
-            <div class="graduation-countdown">
-              <p class="cd-label-top">🎓 Graduation Countdown</p>
-              <div class="cd-boxes">
-                <div class="cd-box">
-                  <div class="cd-num" id="cd-d">--</div>
-                  <div class="cd-unit">days</div>
-                </div>
-                <div class="cd-box">
-                  <div class="cd-num" id="cd-h">--</div>
-                  <div class="cd-unit">hrs</div>
-                </div>
-                <div class="cd-box">
-                  <div class="cd-num" id="cd-m">--</div>
-                  <div class="cd-unit">mins</div>
-                </div>
-                <div class="cd-box">
-                  <div class="cd-num" id="cd-s">--</div>
-                  <div class="cd-unit">secs</div>
-                </div>
-              </div>
-              <p
-                class="cd-label-bot"
-                id="cd-bot"
-                data-zh="距離碩士畢業時間"
-                data-en="Time to Master's graduation"
-              >
-                距離碩士畢業時間
-              </p>
-            </div>
-          </div>
-        </section>
-
         <!-- 學習經歷部分 -->
         <section class="section topspace" id="education" aria-label="學習經歷">
           <div class="container">
@@ -364,305 +304,106 @@
               <div class="cert-page active" data-page="1">
                 <div class="row">
               <!-- 卡片: 商學院英語授課 資管模組 課程修習證書 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="card-with-external-date">
-                  <div class="project-card">
-                    <div class="project-img">
-                      <img src="assets/images/smu_presentation_1.png" alt="在新加坡管理大學報告多語言 ESG 承諾驗證研究" loading="lazy" />
-                      <div class="project-overlay">
-                        <div class="project-links">
-                          <a href="assets/docs/smu_esg_presentation_2026.pdf" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="開啟新加坡管理大學論文投影片">
-                            <i class="fas fa-file-pdf"></i><span data-i18n="education.smu_slides">投影片</span>
-                          </a>
-                          <button type="button" class="link-btn" data-bs-toggle="modal" data-bs-target="#eduModalSMU" aria-label="查看新加坡管理大學論文報告照片">
-                            <i class="fas fa-images"></i><span data-i18n="education.smu_photos">相簿</span>
-                          </button>
-                        </div>
-                      </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="在新加坡管理大學報告多語言 ESG 承諾驗證研究" loading="lazy" src="assets/images/smu_presentation_1.png"/></div>
+                    <h4 class="seminar-title" data-i18n="education.smu_title">新加坡管理大學論文報告</h4>
+                    <div class="seminar-description">
+                      <p class="cert-subtitle text-center" data-i18n="education.smu_subtitle">Evaluating Retrieval Augmentation for Multilingual ESG Promise Verification Across Model Capability Tiers and Modeling Paradigms</p>
                     </div>
-                    <h4 class="project-title" data-i18n="education.smu_title">新加坡管理大學論文報告</h4>
-                  </div>
-                  <p class="cert-subtitle text-center" data-i18n="education.smu_subtitle">Evaluating Retrieval Augmentation for Multilingual ESG Promise Verification Across Model Capability Tiers and Modeling Paradigms</p>
-                  <p class="cert-date" data-i18n="education.smu_date">日期: 2026/10/20</p>
-                </div>
-              </div>
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="cert-card text-center">
-                  <button
-                    type="button"
-                    class="btn-card-link"
-                    data-bs-toggle="modal"
-                    data-bs-target="#eduModalEMI"
-                    aria-label="查看商學院英語授課資管模組課程修習證書詳情"
-                  >
-                    <img
-                      src="assets/images/114-2 EMI 資管模組-盧信廷.jpg"
-                      class="cert-img"
-                      alt="商學院英語授課資管模組課程修習證書"
-                      loading="lazy"
-                    />
-                  </button>
-                  <h4 class="cert-title">
-                    <span data-i18n="education.emi_title"
-                      >商學院英語授課 資管模組 課程修習證書</span
-                    >
-                  </h4>
-                  <p class="cert-date" data-i18n="education.emi_date">
-                    發證日期: 2026/04/30
-                  </p>
-                </div>
-              </div>
+                    <div class="seminar-resources">
+                      <a data-i18n="seminar.slides" href="assets/docs/smu_esg_presentation_2026.pdf" rel="noopener noreferrer" target="_blank">投影片</a>
+                      <button data-bs-target="#eduModalSMU" data-bs-toggle="modal" data-i18n="seminar.photos" type="button">相簿</button>
+                    </div>
+                    <p class="cert-date" data-i18n="education.smu_date">日期: 2026/10/20</p>
+                  </article>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="商學院英語授課資管模組課程修習證書" loading="lazy" src="assets/images/114-2 EMI 資管模組-盧信廷.jpg"/></div>
+                    <h4 class="seminar-title"> <span data-i18n="education.emi_title">商學院英語授課 資管模組 課程修習證書</span> </h4>
+                    <div class="seminar-description">
+                    </div>
+                    <div class="seminar-resources">
+                      <button data-bs-target="#eduModalEMI" data-bs-toggle="modal" data-i18n="seminar.certificate" type="button">證書</button>
+                    </div>
+                    <p class="cert-date" data-i18n="education.emi_date"> 發證日期: 2026/04/30 </p>
+                  </article>
               <!-- GDG on Campus NTPU 受邀講師 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="card-with-external-date">
-                  <div class="project-card">
-                    <div class="project-img">
-                      <img
-                        src="assets/images/gdg_certificate.jpg"
-                        alt="GDG on Campus NTPU 感謝狀"
-                        loading="lazy"
-                        style="
-                          width: 100%;
-                          height: 100%;
-                          object-fit: cover;
-                          object-position: top;
-                        "
-                      />
-                      <div class="project-overlay">
-                        <div
-                          style="
-                            display: flex;
-                            gap: 10px;
-                            justify-content: center;
-                          "
-                        >
-                          <button
-                            type="button"
-                            class="link-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#eduModalGDG"
-                            aria-label="查看GDG活動照片"
-                            style="width: auto; padding: 8px 16px"
-                          >
-                            <i class="fas fa-images"></i>
-                            <span>相簿</span>
-                          </button>
-
-                          <a
-                            href="https://www.instagram.com/gdg.ntpu?igsh=bHdiMjBxYTFsNno2"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="link-btn"
-                            aria-label="GDG on Campus NTPU Instagram"
-                            style="width: auto; padding: 8px 16px"
-                          >
-                            <i class="fab fa-instagram"></i>
-                            <span>IG</span>
-                          </a>
-                        </div>
-                      </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="GDG on Campus NTPU 感謝狀" loading="lazy" src="assets/images/gdg_certificate.jpg"/></div>
+                    <h4 class="seminar-title" data-i18n="education.gdg_title"> GDG on Campus NTPU 受邀講師 </h4>
+                    <div class="seminar-description">
+                      <p class="cert-subtitle text-center" data-i18n="education.gdg_subtitle"> 跨領域經驗分享講座講者 </p>
                     </div>
-                    <h4 class="project-title" data-i18n="education.gdg_title">
-                      GDG on Campus NTPU 受邀講師
-                    </h4>
-                  </div>
-                  <p
-                    class="cert-subtitle text-center"
-                    data-i18n="education.gdg_subtitle"
-                  >
-                    跨領域經驗分享講座講者
-                  </p>
-                  <p class="cert-date" data-i18n="education.gdg_date">
-                    日期: 2026/03/02
-                  </p>
-                </div>
-              </div>
+                    <div class="seminar-resources">
+                      <button data-bs-target="#eduModalGDG" data-bs-toggle="modal" data-i18n="seminar.photos" type="button">相簿</button>
+                      <a href="https://www.instagram.com/gdg.ntpu?igsh=bHdiMjBxYTFsNno2" rel="noopener noreferrer" target="_blank">IG</a>
+                    </div>
+                    <p class="cert-date" data-i18n="education.gdg_date"> 日期: 2026/03/02 </p>
+                  </article>
               <!-- 🆕 卡片 0: 2025 NTPU USR × REsolution 永續科技提案競賽 第一名 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="card-with-external-date">
-                  <div class="project-card">
-                    <div class="project-img">
-                      <img
-                        src="assets/images/usr_resolution_award.jpg"
-                        alt="2025 NTPU USR REsolution 永續科技提案競賽第一名"
-                        loading="lazy"
-                      />
-                      <div class="project-overlay">
-                        <div class="project-links">
-                          <!-- 🏆 查看證書大圖 - Modal -->
-                          <button
-                            type="button"
-                            class="link-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#eduModal5"
-                            aria-label="查看USR競賽證書大圖"
-                          >
-                            <i class="fas fa-certificate"></i>
-                            <span>證書</span>
-                          </button>
-
-                          <!-- 🌐 競賽網站連結 -->
-
-                          <a
-                            href="https://sites.google.com/view/2025ntpucobusr-resolution"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="link-btn"
-                            aria-label="查看競賽官方網站"
-                          >
-                            <i class="fas fa-globe"></i>
-                            <span>網站</span>
-                          </a>
-
-                          <!-- 📺 新聞採訪連結 -->
-
-                          <a
-                            href="https://youtu.be/vDDo3SrVv4E?si=GKNp_7rJjppz1FgO"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="link-btn"
-                            aria-label="觀看新聞採訪影片"
-                          >
-                            <i class="fab fa-youtube"></i>
-                            <span>新聞</span>
-                          </a>
-                        </div>
-                      </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="2025 NTPU USR REsolution 永續科技提案競賽第一名" loading="lazy" src="assets/images/usr_resolution_award.jpg"/></div>
+                    <h4 class="seminar-title" data-i18n="education.usr_title"> 2025 NTPU USR × REsolution 永續科技提案競賽 </h4>
+                    <div class="seminar-description">
+                      <p class="cert-subtitle text-center" data-i18n="education.usr_subtitle"> 第一名 - CYBJ (Create Your Better Journey)<br/> <small style="font-size: 0.85em; color: #666">獎金: NT$ 12,000</small> </p>
                     </div>
-                    <h4 class="project-title" data-i18n="education.usr_title">
-                      2025 NTPU USR × REsolution 永續科技提案競賽
-                    </h4>
-                  </div>
-                  <p
-                    class="cert-subtitle text-center"
-                    data-i18n="education.usr_subtitle"
-                  >
-                    第一名 - CYBJ (Create Your Better Journey)<br />
-                    <small style="font-size: 0.85em; color: #666"
-                      >獎金: NT$ 12,000</small
-                    >
-                  </p>
-                  <p class="cert-date" data-i18n="education.usr_date">
-                    發證日期: 2025/12/12
-                  </p>
-                </div>
-              </div>
+                    <div class="seminar-resources">
+                      <button data-bs-target="#eduModal5" data-bs-toggle="modal" data-i18n="seminar.certificate" type="button">證書</button>
+                      <a data-i18n="seminar.website" href="https://sites.google.com/view/2025ntpucobusr-resolution" rel="noopener noreferrer" target="_blank">網站</a>
+                      <a data-i18n="seminar.news" href="https://youtu.be/vDDo3SrVv4E?si=GKNp_7rJjppz1FgO" rel="noopener noreferrer" target="_blank">新聞</a>
+                    </div>
+                    <p class="cert-date" data-i18n="education.usr_date"> 發證日期: 2025/12/12 </p>
+                  </article>
 
               <!-- 卡片 1: 輔仁大學第40屆優秀專題 -->
               <!-- 卡片 1: 輔仁大學第40屆優秀專題 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="cert-card text-center">
-                  <button
-                    type="button"
-                    class="btn-card-link"
-                    data-bs-toggle="modal"
-                    data-bs-target="#eduModal1"
-                    aria-label="查看輔仁大學第40屆優秀專題詳情"
-                  >
-                    <img
-                      src="assets/images/FJUproject.png"
-                      class="cert-img"
-                      alt="優秀專題證書"
-                      loading="lazy"
-                    />
-                  </button>
-                  <h4 class="cert-title">
-                    <span data-i18n="education.fju_title"
-                      >輔仁大學第40屆優秀專題</span
-                    >
-                  </h4>
-                  <p class="cert-date" data-i18n="education.fju_date">
-                    發證日期: 2023/05/27
-                  </p>
-                </div>
-              </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="優秀專題證書" loading="lazy" src="assets/images/FJUproject.png"/></div>
+                    <h4 class="seminar-title"> <span data-i18n="education.fju_title">輔仁大學第40屆優秀專題</span> </h4>
+                    <div class="seminar-description">
+                    </div>
+                    <div class="seminar-resources">
+                      <button data-bs-target="#eduModal1" data-bs-toggle="modal" data-i18n="seminar.certificate" type="button">證書</button>
+                    </div>
+                    <p class="cert-date" data-i18n="education.fju_date"> 發證日期: 2023/05/27 </p>
+                  </article>
               <!-- 卡片 2: 2023塗城資訊黑客松競賽 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="cert-card text-center">
-                  <button
-                    type="button"
-                    class="btn-card-link"
-                    data-bs-toggle="modal"
-                    data-bs-target="#eduModal2"
-                    aria-label="查看2023塗城資訊黑客松競賽詳情"
-                  >
-                    <img
-                      src="assets/images/AIHackthon.png"
-                      class="cert-img"
-                      alt="AI Hackthon證書"
-                      loading="lazy"
-                    />
-                  </button>
-                  <h4 class="cert-title">
-                    <span data-i18n="education.innohack_title"
-                      >2023塗城資訊黑客松競賽</span
-                    >
-                  </h4>
-                  <p class="cert-date" data-i18n="education.innohack_date">
-                    發證日期: 2023/09/13
-                  </p>
-                </div>
-              </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="AI Hackthon證書" loading="lazy" src="assets/images/AIHackthon.png"/></div>
+                    <h4 class="seminar-title"> <span data-i18n="education.innohack_title">2023塗城資訊黑客松競賽</span> </h4>
+                    <div class="seminar-description">
+                    </div>
+                    <div class="seminar-resources">
+                      <button data-bs-target="#eduModal2" data-bs-toggle="modal" data-i18n="seminar.certificate" type="button">證書</button>
+                    </div>
+                    <p class="cert-date" data-i18n="education.innohack_date"> 發證日期: 2023/09/13 </p>
+                  </article>
               <!-- 卡片 3: 第28屆大專院校資訊應用服務創新競賽 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="cert-card text-center">
-                  <button
-                    type="button"
-                    class="btn-card-link"
-                    data-bs-toggle="modal"
-                    data-bs-target="#eduModal4"
-                    aria-label="查看第28屆大專院校資訊應用服務創新競賽詳情"
-                  >
-                    <img
-                      src="assets/images/ICT.jpg"
-                      class="cert-img"
-                      alt="ICT競賽證書"
-                      loading="lazy"
-                    />
-                  </button>
-                  <h4 class="cert-title">
-                    <span data-i18n="education.ict_title"
-                      >第28屆大專院校資訊應用服務創新競賽</span
-                    >
-                  </h4>
-                  <p class="cert-date" data-i18n="education.ict_date">
-                    發證日期: 2023/11/04
-                  </p>
-                </div>
-              </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="ICT競賽證書" loading="lazy" src="assets/images/ICT.jpg"/></div>
+                    <h4 class="seminar-title"> <span data-i18n="education.ict_title">第28屆大專院校資訊應用服務創新競賽</span> </h4>
+                    <div class="seminar-description">
+                    </div>
+                    <div class="seminar-resources">
+                      <button data-bs-target="#eduModal4" data-bs-toggle="modal" data-i18n="seminar.certificate" type="button">證書</button>
+                    </div>
+                    <p class="cert-date" data-i18n="education.ict_date"> 發證日期: 2023/11/04 </p>
+                  </article>
                 </div>
               </div>
               <!-- 第二頁 -->
               <div class="cert-page" data-page="2" style="display:none">
                 <div class="row">
               <!-- 卡片 4: 資策會科技日 -->
-              <div class="col-sm-6 col-md-4 flex-col">
-                <div class="card-with-external-date">
-                  <div class="project-card">
-                    <a
-                      href="III_TechDay.html"
-                      aria-label="查看資策會科技日詳情"
-                    >
-                      <div class="project-img">
-                        <img
-                          src="assets/images/III_TechDay_PPT_photo.png"
-                          alt="資策會科技日簡報照片"
-                          loading="lazy"
-                        />
-                        <div class="project-overlay">
-                          <span class="more">SEE DETAILS →</span>
-                        </div>
-                      </div>
-                      <h4 class="project-title" data-i18n="education.iii_title">
-                        資策會科技日
-                      </h4>
-                    </a>
-                  </div>
-                  <p class="cert-date" data-i18n="education.iii_date">
-                    參加日期: 2024/11/07
-                  </p>
-                </div>
-              </div>
+              <article class="seminar-card flex-col">
+                    <div class="seminar-media"><img alt="資策會科技日簡報照片" loading="lazy" src="assets/images/III_TechDay_PPT_photo.png"/></div>
+                    <h4 class="seminar-title" data-i18n="education.iii_title"> 資策會科技日 </h4>
+                    <div class="seminar-description">
+                    </div>
+                    <div class="seminar-resources">
+                      <a data-i18n="seminar.details" href="III_TechDay.html">SEE DETAILS →</a>
+                    </div>
+                    <p class="cert-date" data-i18n="education.iii_date"> 參加日期: 2024/11/07 </p>
+                  </article>
                 </div>
               </div>
             </div>
@@ -1182,6 +923,11 @@
               </span>
             </div>
 
+            <label class="certificate-search">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input id="certSearch" type="search" autocomplete="off" aria-label="Search certificates" placeholder="Search certificates" />
+            </label>
+            <p id="certResults" class="text-center" role="status"></p>
             <!-- 排序控制 -->
             <div class="sort-controls">
               <label data-i18n="sort.label" id="sort-cert-label"
@@ -1367,11 +1113,7 @@
               class="project-sort-controls"
               style="text-align: center; margin-bottom: 30px"
             >
-              <label
-                style="margin-right: 15px; font-weight: 600; color: #495057"
-              >
-                🎯 排序方式:
-              </label>
+              <label for="projectSortSelect" data-i18n="sort.label">排序方式</label>
               <select id="projectSortSelect" class="enhanced-select">
                 <option value="yearDesc" data-i18n="projects.sort_time_desc">
                   📅 時間 (新到舊)
@@ -1398,7 +1140,7 @@
                 aria-label="專案第1頁"
               >
                 <!-- ⭐ 動態渲染容器 - 清空所有靜態內容 -->
-                <div class="row" id="projectsContainer">
+                <div class="row project-grid" id="projectsContainer">
                   <!-- ✨ JavaScript 會在這裡動態插入所有專案卡片 -->
 
                   <!-- 🔍 SEO 友善的隱藏內容（搜尋引擎可見，但使用者看不到） -->
@@ -2043,7 +1785,7 @@
           <div class="col-md-12 widget">
             <div class="widget-body">
               <p class="text-center">
-                Copyright &copy; 2024, Hsin-Ting Lu<br />
+                Copyright &copy; 2024–2026, Hsin-Ting Lu<br />
                 Design:
                 <a href="https://www.gettemplate.com" rel="designer"
                   >Initio by GetTemplate</a
@@ -2083,7 +1825,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/114-2 EMI 資管模組-盧信廷.jpg"
               alt="商學院英語授課資管模組課程修習證書大圖"
               style="max-width: 100%; height: auto"
@@ -2121,7 +1863,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/FJUproject.png"
               alt="輔仁大學第40屆優秀專題證書大圖"
               style="max-width: 100%; height: auto"
@@ -2160,7 +1902,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/AIHackthon.png"
               alt="黑客松競賽證書大圖"
               style="max-width: 100%; height: auto"
@@ -2199,7 +1941,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/conference.png"
               alt="研討會證書大圖"
               style="max-width: 100%; height: auto"
@@ -2236,7 +1978,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/ICT.jpg"
               alt="ICT競賽證書大圖"
               style="max-width: 100%; height: auto"
@@ -2275,7 +2017,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/usr_resolution_certificate.jpg"
               alt="USR競賽證書大圖"
               style="max-width: 100%; height: auto"
@@ -2393,7 +2135,7 @@
                 ✦ 感謝狀 Certificate of Appreciation ✦
               </h5>
               <div style="text-align: center; margin-bottom: 28px">
-                <img
+                <img loading="lazy"
                   src="assets/images/gdg_certificate.jpg"
                   alt="GDG感謝狀"
                   style="
@@ -2420,7 +2162,7 @@
               </h5>
               <div class="row g-2" style="margin-bottom: 24px">
                 <div class="col-6">
-                  <img
+                  <img loading="lazy"
                     src="assets/images/gdg_photo1.jpg"
                     alt="GDG活動照片1"
                     style="
@@ -2431,7 +2173,7 @@
                   />
                 </div>
                 <div class="col-6">
-                  <img
+                  <img loading="lazy"
                     src="assets/images/gdg_photo2.jpg"
                     alt="GDG活動照片2"
                     style="
@@ -2442,7 +2184,7 @@
                   />
                 </div>
                 <div class="col-6">
-                  <img
+                  <img loading="lazy"
                     src="assets/images/gdg_photo3.jpg"
                     alt="GDG活動照片3"
                     style="
@@ -2453,7 +2195,7 @@
                   />
                 </div>
                 <div class="col-6">
-                  <img
+                  <img loading="lazy"
                     src="assets/images/gdg_photo4.jpg"
                     alt="GDG活動照片4"
                     style="
@@ -2555,7 +2297,7 @@
             ></button>
           </div>
           <div class="modal-body">
-            <img
+            <img loading="lazy"
               src="assets/images/itam31_conference.jpg"
               alt="ITAM-31研討會證書大圖"
               style="max-width: 100%; height: auto"
@@ -2597,7 +2339,7 @@
           </div>
           <div class="modal-body">
             <h5 class="mt-3" data-i18n="seminar.modal7_cert_title">參加證書</h5>
-            <img
+            <img loading="lazy"
               src="assets/images/imp2025_certificate.png"
               alt="IMP2025研討會證書"
               style="max-width: 100%; height: auto; margin-bottom: 30px"
@@ -2606,7 +2348,7 @@
             <h5 class="mt-4" data-i18n="seminar.modal7_photo_title">
               研討會合照
             </h5>
-            <img
+            <img loading="lazy"
               src="assets/images/imp2025_group_photo.jpg"
               alt="IMP2025研討會合照"
               style="max-width: 100%; height: auto"
@@ -2625,10 +2367,10 @@
     <div id="certification-modals"></div>
 
     <!-- JavaScript libs -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/template.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="assets/js/template.js"></script>
 
     <!-- 主要功能腳本 -->
-    <script src="assets/js/main.js?v=20261217-seminar-grid"></script>
+    <script defer src="assets/js/main.js?v=20261217-profile"></script>
   </body>
 </html>

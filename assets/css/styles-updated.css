@@ -1848,7 +1848,7 @@ img {
 }
 
 /* Each row shares tracks for the cover, heading, description, resources and date. */
-.seminar-page > .row {
+:is(.seminar-page, #education .cert-page) > .row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 24px;
@@ -1856,14 +1856,14 @@ img {
 }
 
 @media (max-width: 991px) {
-  .seminar-page > .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.seminar-page, #education .cert-page) > .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 679px) {
-  .seminar-page > .row { grid-template-columns: minmax(0, 1fr); }
+  :is(.seminar-page, #education .cert-page) > .row { grid-template-columns: minmax(0, 1fr); }
 }
 
-.seminar-page .seminar-card {
+:is(.seminar-page, #education .cert-page) .seminar-card {
   display: grid;
   grid-row: span 5;
   grid-template-rows: subgrid;
@@ -2015,7 +2015,7 @@ img {
 }
 
 /* 確保證照容器使用 Flexbox 排列 */
-.cert-page .row {
+#certifications .cert-page .row {
   display: flex !important;
   flex-wrap: wrap !important;
 }
@@ -2241,7 +2241,7 @@ body {
 }
 
 /* 🎯 專案容器布局 - 從左到右，由上到下 */
-#projectsContainer {
+.project-grid {
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: flex-start !important;
@@ -2251,13 +2251,13 @@ body {
 }
 
 /* 確保專案按HTML順序排列 */
-#projectsContainer .col-12.col-md-4 {
+.project-grid .col-12.col-md-4 {
   order: initial !important;
 }
 
 /* 桌面版3列 - 從左到右填滿 */
 @media (min-width: 992px) {
-  #projectsContainer .col-12.col-md-4 {
+  .project-grid .col-12.col-md-4 {
     flex: 0 0 calc(33.333% - 14px) !important;
     max-width: calc(33.333% - 14px) !important;
     margin-bottom: 0 !important;
@@ -2267,7 +2267,7 @@ body {
 
 /* 平板版2列 */
 @media (min-width: 768px) and (max-width: 991px) {
-  #projectsContainer .col-12.col-md-4 {
+  .project-grid .col-12.col-md-4 {
     flex: 0 0 calc(50% - 10px) !important;
     max-width: calc(50% - 10px) !important;
     margin-bottom: 0 !important;
@@ -2277,14 +2277,14 @@ body {
 
 /* 手機版1列 */
 @media (max-width: 767px) {
-  #projectsContainer .col-12.col-md-4 {
+  .project-grid .col-12.col-md-4 {
     flex: 0 0 100% !important;
     max-width: 100% !important;
     margin-bottom: 20px !important;
     padding: 0 !important;
   }
 
-  #projectsContainer {
+  .project-grid {
     gap: 20px !important;
   }
 }
@@ -2633,7 +2633,7 @@ body {
 
 /* 大螢幕優化 */
 @media (min-width: 1400px) {
-  #projectsContainer {
+  .project-grid {
     max-width: 1300px !important;
     margin: 0 auto !important;
   }
