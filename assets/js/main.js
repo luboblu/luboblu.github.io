@@ -671,10 +671,17 @@ const resources = {
           "教育部資科司指導 | 中央大學主辦 | 台北大學、清華大學協辦",
       },
       seminar: {
-        regcom_paper: "論文",
-        regcom_poster: "海報",
-        regcom_slides: "口頭簡報",
-        regcom_proceedings: "官方論文集",
+        paper: "論文",
+        poster: "海報",
+        slides: "簡報",
+        proceedings: "論文集",
+        website: "網站",
+        photos: "相簿",
+        certificate: "證書",
+        abstract: "摘要",
+        details: "詳情",
+        asonam_date: "2026 | 摩洛哥拉巴特",
+        iri_date: "2026/07/31–08/02 | 美國華盛頓州",
         regcom_date: "2026/12/09 | 日本東京",
         title1: "國際品質管理研討會",
         date1: "發證日期: 2023/11/18",
@@ -911,10 +918,17 @@ const resources = {
           "Guided by MOE DOIT | Hosted by NCU | Co-hosted by NTPU & NTHU",
       },
       seminar: {
-        regcom_paper: "Paper",
-        regcom_poster: "Poster",
-        regcom_slides: "Oral presentation",
-        regcom_proceedings: "Proceedings",
+        paper: "Paper",
+        poster: "Poster",
+        slides: "Slides",
+        proceedings: "Proceedings",
+        website: "Website",
+        photos: "Photos",
+        certificate: "Certificate",
+        abstract: "Abstract",
+        details: "Details",
+        asonam_date: "2026 | Rabat, Morocco",
+        iri_date: "2026/07/31–08/02 | Washington State, USA",
         regcom_date: "2026/12/09 | Tokyo, Japan",
         title1: "International Quality Management Seminar",
         date1: "Issuance date: 2023/11/18",
@@ -1276,10 +1290,6 @@ function initSeminarFeatures() {
   currentSeminarPage = 1;
   currentSeminarSortOrder = "desc";
   totalSeminarPages = $("#seminar .seminar-page").length;
-
-  // 確保所有卡片的父容器使用 flexbox
-  $("#seminar .seminar-page .row").css("display", "flex");
-  $("#seminar .seminar-page .row").css("flex-wrap", "wrap");
 
   // 初次載入也依日期排序並套用每頁六筆的限制
   sortSeminars(currentSeminarSortOrder);

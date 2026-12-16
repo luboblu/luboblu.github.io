@@ -1847,30 +1847,106 @@ img {
   border-radius: 0;
 }
 
-.project-card a:has(.seminar-cover) {
-  height: auto;
+/* Each row shares tracks for the cover, heading, description, resources and date. */
+.seminar-page > .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
 }
 
-.seminar-cover {
+@media (max-width: 991px) {
+  .seminar-page > .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 679px) {
+  .seminar-page > .row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.seminar-page .seminar-card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  padding: 0;
+  margin-bottom: 26px;
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  text-align: center;
+  box-shadow: 0 3px 10px rgb(30 48 85 / 8%);
+}
+
+.seminar-media {
+  aspect-ratio: 16 / 10;
   width: 100%;
-  height: auto;
+  min-height: 0;
+  background: #f6f8fb;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.seminar-media a, .seminar-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.seminar-title {
+  margin: 0;
+  padding: 16px 16px 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #203457;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.seminar-description p {
+  margin: 0 16px 8px;
+  color: #536176;
+  font-size: .94rem;
+  line-height: 1.5;
 }
 
 .seminar-resources {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-content: flex-start;
   gap: 6px;
-  padding: 0 10px 14px;
+  padding: 10px 10px 16px;
 }
 
-.seminar-resources a {
-  padding: 6px 9px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background: white;
-  color: #314b83;
-  font-size: 0.9rem;
+.seminar-resources :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #d3def3;
+  border-radius: 7px;
+  background: #f3f7ff;
+  color: #254d95;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.seminar-resources :is(a, button):is(:hover, :focus-visible) {
+  background: #254d95;
+  color: white;
+}
+
+.seminar-card .cert-date {
+  margin: 0;
+  padding: 12px;
+  border-top: 1px solid #e5eaf1;
+  background: #f7f9fc;
+  color: #526078;
+  font-size: .9rem;
 }
 
 .card-with-external-date .cert-date {

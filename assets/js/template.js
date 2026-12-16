@@ -1,5 +1,6 @@
 jQuery(document).ready(function ($) {
   var my_nav = $(".navbar-sticky");
+  if (!my_nav.length) return;
   // grab the initial top offset of the navigation
   var sticky_navigation_offset_top = my_nav.offset().top;
 
