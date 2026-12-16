@@ -61,7 +61,9 @@ body.home {
   color: white !important;
 }
 #header {
-  background: radial-gradient(ellipse at 80% 35%,#dae9fc,transparent 52%),linear-gradient(112deg,#f8fbff,#ecf4ff);
+  background:
+    linear-gradient(100deg, rgb(248 251 255 / 94%), rgb(238 246 255 / 84%) 55%, rgb(220 235 255 / 65%)),
+    url("../images/bg_head.jpg") center 45% / cover no-repeat;
   color: var(--ink);
   overflow: clip;
 }
@@ -246,6 +248,9 @@ body.home {
   #mainNavbar .navbar-toggler { display: block; }
 }
 @media (max-width:767px) {
+  #header {
+    background-image: linear-gradient(#e9f3ff99, #f6faffeb 48%), url("../images/bg_head.jpg");
+  }
   .profile { flex-direction: column-reverse; padding: 38px 20px 28px; gap: 26px; text-align: center; }
   .portrait { width: 136px; margin: 0; }
   .profile h1 { font-size: clamp(2rem,8vw,3rem); }

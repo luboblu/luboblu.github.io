@@ -1,0 +1,99 @@
+:root { scroll-behavior: auto; }
+html { scroll-padding-top: 90px; }
+.detail {
+  --ink: #142c4a;
+  --blue: #1757b8;
+  --line: #dbe5f1;
+  margin: 0;
+  color: #38516c;
+  background: white;
+  font: 1.04rem/1.85 "Open Sans", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.detail * { box-sizing: border-box; }
+.detail a { color: var(--blue); text-underline-offset: .2em; }
+.detail :focus-visible { outline: 3px solid #e98a18; outline-offset: 3px; }
+.skip { position: fixed; top: -100px; z-index: 1050; background: white; padding: .6rem; }
+.skip:focus { top: 0; }
+.detail-wrap { width: min(1140px, 90%); margin: auto; }
+.detail-bar, .contents { position: sticky; background: white; z-index: 10; }
+.detail-bar { top: 0; border-bottom: 1px solid var(--line); z-index: 20; }
+.detail-bar .detail-wrap, .home-link, .languages, .end-links, .detail-hero .detail-wrap {
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.detail-bar .detail-wrap { height: 68px; font-size: .92rem; }
+.detail-bar a, .end-links a, .section-links a { text-decoration: none; font-weight: 600; }
+.detail a.home-link { margin-right: auto; gap: .7rem; color: var(--ink); font: bold 1.3rem Georgia, serif; }
+.home-link b { padding: .6rem; background: var(--blue); border-radius: 10px; color: white; font: bold 1rem Georgia, serif; }
+.return-link:hover, .end-links a:hover { text-decoration: underline; }
+.languages { gap: 0; padding: 3px; background: #eef4fc; border-radius: 9px; }
+.languages button { border: none; color: var(--ink); background: transparent; border-radius: 7px; padding: .3rem .72rem; font-weight: 700; }
+.languages [aria-pressed=true] { color: white; background: var(--blue); }
+.detail-hero { background: linear-gradient(110deg,#f7faff,#e1edff); border-bottom: 1px solid var(--line); }
+.detail-hero .detail-wrap { padding: clamp(42px,5vw,76px) 0; justify-content: space-between; }
+.eyebrow { font: bold .8rem/1.6 system-ui,sans-serif; color: var(--blue); text-transform: uppercase; letter-spacing: .1em; }
+.detail h1, .detail h2, .detail h3, .detail h4, .detail h5 { color: var(--ink); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.detail h1 { max-width: 840px; font: bold clamp(2rem,4vw,3.65rem)/1.16 Georgia,serif; letter-spacing: -.035em; margin: 1rem 0; }
+.detail-hero p { font-size: 1.13rem; margin-bottom: 1.55rem; }
+.emblem {
+  display: grid; place-items: center; flex: none; width: 150px; aspect-ratio: 1;
+  margin: 0 56px; color: var(--blue); font-size: 3.6rem; border-radius: 50%;
+  background: #ffffffcf; box-shadow: 0 12px 32px #15448914, 0 0 0 22px #fff5;
+  outline: 1px dashed #9dbde8; outline-offset: 44px;
+}
+.detail .jump, .detail .cta-button, .detail main a.btn {
+  display: inline-block; background: var(--blue); color: #fff; border-radius: 9px;
+  text-decoration: none; font-size: .96rem; font-weight: 600; padding: .7rem 1.1rem;
+}
+.detail :is(.jump,.cta-button,main a.btn):hover { background: #103d85; }
+.reading { display: grid; grid-template-columns: 228px minmax(0,1fr); gap: 6%; align-items: start; padding-top: 52px; }
+.contents { top: 98px; max-height: calc(100vh - 115px); overflow: auto; }
+.contents .eyebrow { padding: 0 1rem 1rem; }
+.section-links a { display: block; padding: .68rem 1rem; color: #49627e; border-left: 2px solid var(--line); font-size: .92rem; line-height: 1.5; }
+.section-links a:hover, .section-links [aria-current] { color: var(--blue); border-color: var(--blue); background: #eff5ff; }
+.detail main > * + * { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 40px; }
+.detail main h2 { text-align: left !important; font-size: clamp(1.5rem,2.4vw,2rem); margin: 0 0 1.3rem; }
+.detail h3 { font-size: 1.28rem; margin: 1.4rem 0 .8rem; }
+.detail h4 { font-size: 1.15rem; }
+.section-icon, .stat-number { color: var(--blue); }
+.detail li + li { margin-top: .45rem; }
+.detail main img { display: block; max-width: 100%; height: auto; margin: 1.25rem auto; border-radius: 12px; }
+.detail .project-image { max-height: 520px; object-fit: contain; }
+.detail main img[role=button] { cursor: zoom-in; }
+.viewer { background: transparent; border: none; padding: 0; max-width: 96vw; max-height: 96vh; }
+.viewer::backdrop { background: #09182deb; }
+.viewer img { max-width: 95vw; max-height: 90vh; }
+.viewer button { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; background: white; border: none; border-radius: 50%; font-size: 1.4rem; }
+.detail iframe { width: 100%; height: clamp(360px,70vh,820px); border: 1px solid var(--line); border-radius: 12px; }
+.detail :is(.feature-card,.tech-card,.partner-card,.future-card,.team-card,.highlight-card,.stat-item,.timeline-content) {
+  background: #f6f9fe; padding: 1.25rem; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 1rem;
+}
+.detail .timeline-item { padding-left: 1.35rem; border-left: 2px solid #bdd6fc; position: relative; }
+.timeline-item::before { content: ""; position: absolute; top: .55rem; left: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+.stat-number { font-weight: 700; font-size: 1.65rem; }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { min-width: 550px; }
+.end-links { margin-top: 4rem; border-top: 1px solid var(--line); padding: 2rem 0; justify-content: space-between; font-size: .95rem; }
+@media (max-width: 930px) {
+  html { scroll-padding-top: 132px; }
+  .reading { display: block; padding-top: 0; }
+  .contents { top: 68px; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .contents .eyebrow, .emblem { display: none; }
+  .section-links { display: flex; white-space: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .section-links a { border-left: none; border-bottom: 2px solid transparent; padding: .9rem .8rem; }
+}
+@media (max-width: 600px) {
+  .detail-bar .detail-wrap { gap: .55rem; font-size: .82rem; }
+  .detail a.home-link { font-size: 0; gap: 0; }
+  .detail { font-size: 1rem; }
+  .detail-hero p { font-size: 1rem; }
+  .detail main > * + * { margin-top: 28px; padding-top: 28px; }
+}
+
+.detail footer { background: #eff5fc; padding: 2rem 0 1rem; font-size: .96rem; }
+.detail footer .container { width: min(1140px, 90%); padding: 0; }
+.detail footer h3 { margin-top: .5rem; font-size: 1.1rem; }
+.detail #underfooter { padding-top: 0; text-align: center; }
+.follow-me-icons { display: flex; gap: 1rem; }
+.detail .cta-section { text-align: center; }
+.detail .cta-section h2 { text-align: center !important; }

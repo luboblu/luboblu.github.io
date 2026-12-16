@@ -5,6 +5,8 @@
     "計畫概覽": "Overview",
     "課程設計": "Curriculum",
     "應用場域": "Applications",
+    "交付成果": "Deliverables",
+    "技術架構": "Technology",
     "預期成果": "Outcomes",
     "教育部人工智慧跨域共創與實踐應用課程 · 115 年計畫": "MOE AI Cross-Domain Co-Creation and Applied Practice Program · 2026",
     "AI 跨域共創": "AI Cross-Domain Co-Creation",
@@ -215,10 +217,12 @@
       button.setAttribute('aria-pressed', String(active));
       button.classList.toggle('active', active);
     });
-    localStorage.setItem('siteLanguage', currentLanguage);
+    try { localStorage.setItem('siteLanguage', currentLanguage); } catch {}
     window.updateMenuLabel(menuButton.getAttribute('aria-expanded') === 'true');
   }
 
   languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
-  setLanguage(localStorage.getItem('siteLanguage') || 'zh');
+  let preferred = 'en';
+  try { if (localStorage.getItem('siteLanguage') === 'zh') preferred = 'zh'; } catch {}
+  setLanguage(preferred);
 })();

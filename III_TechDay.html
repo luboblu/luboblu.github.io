@@ -14,7 +14,6 @@
       資策會科技日｜智慧城市大型語言模型代理人系統
     </title>
 
-
     <!-- 🔄 改用 Bootstrap 5 -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -32,452 +31,43 @@
     />
 
     <!-- jQuery -->
-    <script src="https://unpkg.com/jquery@3.7.1/dist/jquery.min.js"></script>
-    <!-- i18next 與 jquery-i18next -->
-    <script src="https://unpkg.com/i18next@21.6.16/dist/umd/i18next.min.js"></script>
-    <script src="https://unpkg.com/jquery-i18next/dist/umd/jquery-i18next.min.js"></script>
 
-    <style>
-      /* 🎨 NSTC 風格的導覽列樣式 */
-      :root {
-        --primary-color: #2a7d7d;
-        --secondary-color: #3a9191;
-        --dark-color: #1f2937;
-        --light-color: #f8fafc;
-      }
-
-      body {
-        font-size: 20px;
-        line-height: 1.8;
-        background-color: #f8f8f8;
-        margin: 0;
-        padding: 0;
-        font-family: "Open Sans", Helvetica, Arial, sans-serif;
-      }
-
-      /* 🚀 現代化導覽列樣式 */
-      .iii-navbar {
-        background: white;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        padding: 0;
-        position: sticky;
-        top: 0;
-        z-index: 1050;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-
-      .iii-navbar.scrolled {
-        background: rgba(255, 255, 255, 0.95) !important;
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        box-shadow: 0 4px 32px rgba(0, 0, 0, 0.12);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-      }
-
-      .navbar-brand {
-        font-weight: 600;
-        color: var(--dark-color) !important;
-        text-decoration: none;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        font-size: 1.1rem;
-        padding: 20px 30px;
-      }
-
-      .navbar-brand:hover {
-        color: var(--primary-color) !important;
-      }
-
-      .navbar-brand i {
-        color: var(--primary-color);
-      }
-
-      .iii-navbar .nav-link {
-        padding: 20px 25px;
-        color: #454545;
-        font-weight: 500;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        overflow: hidden;
-        font-size: 1.1rem;
-        border-radius: 8px;
-        text-decoration: none;
-      }
-
-      .iii-navbar .nav-link::before {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        width: 0;
-        height: 3px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--primary-color),
-          transparent
-        );
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        transform: translateX(-50%);
-        border-radius: 2px;
-        opacity: 0;
-      }
-
-      .iii-navbar .nav-link:hover::before,
-      .iii-navbar .nav-link.active::before {
-        width: 85%;
-        opacity: 1;
-      }
-
-      .iii-navbar .nav-link:hover,
-      .iii-navbar .nav-link:focus {
-        color: var(--primary-color);
-        background: rgba(42, 125, 125, 0.05);
-        transform: translateY(-1px);
-        box-shadow: 0 2px 8px rgba(42, 125, 125, 0.15);
-      }
-
-      .iii-navbar .nav-link.active {
-        color: var(--primary-color) !important;
-        font-weight: 600;
-        background: rgba(42, 125, 125, 0.08);
-        border-radius: 8px;
-        transform: translateY(-1px);
-      }
-
-      /* 語言切換按鈕 */
-      .language-switcher {
-        display: flex;
-        gap: 8px;
-        margin: 0;
-      }
-
-      .language-switcher .btn {
-        border-radius: 25px;
-        padding: 8px 20px;
-        font-weight: 500;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        font-size: 1rem;
-        border: 2px solid var(--primary-color);
-        margin-left: 0;
-        cursor: pointer;
-      }
-
-      .language-switcher .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-      }
-
-      .language-switcher .btn-outline-primary {
-        color: var(--primary-color) !important;
-        border-color: var(--primary-color) !important;
-        background: transparent !important;
-      }
-
-      .language-switcher .btn-outline-primary:hover,
-      .language-switcher .btn-outline-primary:focus,
-      .language-switcher .btn-outline-primary:active {
-        background: var(--primary-color) !important;
-        color: white !important;
-        border-color: var(--primary-color) !important;
-      }
-
-      .language-switcher .btn-primary {
-        background: var(--primary-color) !important;
-        color: white !important;
-        border-color: var(--primary-color) !important;
-      }
-
-      .language-switcher .btn-primary:hover,
-      .language-switcher .btn-primary:focus,
-      .language-switcher .btn-primary:active {
-        background: var(--secondary-color) !important;
-        border-color: var(--secondary-color) !important;
-        color: white !important;
-      }
-
-      /* 響應式設計 */
-      @media (min-width: 992px) {
-        .iii-navbar .container-fluid {
-          display: flex;
-          align-items: center;
-          padding: 0 30px;
-        }
-
-        .iii-navbar .navbar-collapse {
-          display: flex !important;
-          width: 100%;
-        }
-
-        .iii-navbar .navbar-nav {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          margin: 0 auto;
-          gap: 5px;
-          justify-content: center;
-          flex: 1;
-        }
-
-        .language-switcher {
-          margin-left: auto;
-          position: static;
-        }
-      }
-
-      @media (max-width: 991px) {
-        .iii-navbar .nav-link {
-          padding: 15px 20px;
-          font-size: 1.05rem;
-        }
-
-        .iii-navbar .nav-link:hover {
-          transform: none;
-          box-shadow: none;
-        }
-
-        .iii-navbar .nav-link.active {
-          transform: none;
-        }
-
-        .language-switcher {
-          margin: 15px 0;
-          text-align: center;
-          justify-content: center;
-        }
-
-        .navbar-brand {
-          font-size: 1rem;
-          padding: 15px 20px;
-        }
-      }
-
-      @media (max-width: 768px) {
-        #head .title {
-          font-size: 2rem;
-        }
-
-        #head .tagline {
-          font-size: 1rem;
-        }
-
-        #head {
-          padding: 60px 0;
-        }
-      }
-
-      /* 其餘原有樣式保持不變 */
-      .main-title {
-        font-size: 42px;
-        font-weight: bold;
-        margin-top: 20px;
-        color: #2a7d7d;
-      }
-      .section-title {
-        font-size: 32px;
-        font-weight: bold;
-        color: #2a7d7d;
-        border-bottom: 2px solid #3a9191;
-        padding-bottom: 10px;
-        margin-top: 40px;
-        margin-bottom: 20px;
-      }
-      .content-section {
-        background-color: #fff;
-        padding: 30px;
-        margin: 30px 0;
-        border-radius: 8px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      }
-      .img-inline {
-        width: 100%;
-        max-height: 400px;
-        object-fit: contain;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-        border-radius: 8px;
-        margin-bottom: 20px;
-      }
-      #footer {
-        background-color: #2a7d7d;
-        color: white;
-        padding: 40px 0;
-      }
-      #footer a {
-        color: #e3f2f2;
-      }
-      .btn-primary {
-        background-color: #2a7d7d;
-        border-color: #2a7d7d;
-      }
-      .btn-primary:hover {
-        background-color: #3a9191;
-        border-color: #3a9191;
-      }
-
-      /* 🎨 現代化Header樣式 - 跟NSTC一樣 */
-      #head {
-        background: linear-gradient(135deg, #2a7d7d 0%, #3a9191 100%);
-        color: white;
-        padding: 80px 0;
-        position: relative;
-        overflow: hidden;
-        margin-bottom: 0;
-      }
-
-      #head::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        right: -10%;
-        width: 50%;
-        height: 200%;
-        background: rgba(255, 255, 255, 0.05);
-        transform: rotate(35deg);
-        animation: float 6s ease-in-out infinite;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: rotate(35deg) translateY(0px);
-        }
-        50% {
-          transform: rotate(35deg) translateY(-20px);
-        }
-      }
-
-      #head h1 {
-        position: relative;
-        z-index: 1;
-        animation: fadeInUp 1s ease;
-      }
-
-      #head .title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin: 20px 0 10px;
-        color: white;
-        display: block;
-        line-height: 1.2;
-      }
-
-      #head .tagline {
-        font-size: 1.2rem;
-        margin: 15px 0 0;
-        animation: fadeInUp 1s ease 0.2s both;
-        color: rgba(255, 255, 255, 0.9);
-        display: block;
-      }
-
-      #head img.img-circle {
-        border: 5px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        position: relative;
-        z-index: 1;
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/detail.css" />
   </head>
-  <body>
-    <!-- 🌟 現代化頁首區塊 -->
-    <div id="head" class="parallax" parallax-speed="2">
-      <div class="container text-center">
-        <h1 id="logo">
-          <img
-            class="img-circle"
-            src="assets/images/bob_photo.png"
-            alt=""
-            style="
-              width: 140px;
-              height: 140px;
-              border-radius: 50%;
-              margin-bottom: 20px;
-            "
-          />
-          <div class="title" data-i18n="header.title">
-            資策會科技日｜智慧城市大型語言模型代理人系統
-          </div>
-          <div class="tagline" data-i18n="header.tagline">
-            活動日期:2024/11/07
-          </div>
-        </h1>
-      </div>
-    </div>
-
-    <!-- 🚀 新的現代化導覽列 -->
-    <nav class="navbar navbar-expand-lg iii-navbar">
-      <div class="container-fluid">
-        <!-- 返回首頁按鈕 - 固定在最左邊 -->
-        <a class="navbar-brand me-5" href="index.html">
-          <i class="fas fa-arrow-left me-2"></i>
-          <span data-i18n="nav.home">首頁 HOME</span>
-        </a>
-
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#iiiNavbar"
-          aria-controls="iiiNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="iiiNavbar">
-          <!-- 主導覽項目 -->
-          <ul class="navbar-nav flex-grow-1 justify-content-center">
-            <li class="nav-item">
-              <a class="nav-link" href="#about" data-i18n="nav.about">
-                活動介紹
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#photo" data-i18n="nav.photo">
-                活動照片
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#award" data-i18n="nav.award">
-                得獎紀錄
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#download" data-i18n="nav.download">
-                相關檔案下載
-              </a>
-            </li>
-          </ul>
-
-          <!-- 語言切換按鈕 - 固定在最右邊 -->
-          <div class="language-switcher ms-auto">
-            <button
-              type="button"
-              class="btn btn-outline-primary btn-sm"
-              id="btn-en"
-            >
-              EN
-            </button>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-zh">
-              中文
-            </button>
-          </div>
+  <body class="detail" id="top">
+    <a class="skip" href="#content" data-en="Skip to content">跳至內容</a>
+    <div class="detail-bar">
+      <div class="detail-wrap">
+        <a class="home-link" href="index.html"><b>HL</b> Hsin-Ting Lu</a>
+        <a class="return-link" href="index.html#education">← <span data-en="Education">學習經歷</span></a>
+        <div class="languages">
+          <button type="button" lang="zh-TW" id="btn-zh">中文</button>
+          <button type="button" lang="en" id="btn-en">EN</button>
         </div>
       </div>
-    </nav>
-
-    <!-- 主要內容 -->
-    <main class="container">
+    </div>
+    <header class="detail-hero">
+      <div class="detail-wrap">
+        <div>
+          <div class="eyebrow">III · 2024</div>
+          <h1 data-i18n="header.title">資策會科技日｜智慧城市大型語言模型代理人系統</h1>
+          <p data-i18n="header.tagline">活動日期:2024/11/07</p>
+          <a class="jump" href="#download"><span data-en="Event resources">活動資料</span> ↓</a>
+        </div>
+        <div class="emblem" aria-hidden="true"><i class="fas fa-award"></i></div>
+      </div>
+    </header>
+    <div class="detail-wrap reading">
+      <nav class="contents" aria-label="Sections">
+        <div class="eyebrow" data-en="On this page">本頁目錄</div>
+        <div class="section-links">
+          <a href="#about" data-i18n="nav.about">活動介紹</a>
+          <a href="#photo" data-i18n="nav.photo">活動照片</a>
+          <a href="#award" data-i18n="nav.award">得獎紀錄</a>
+          <a href="#download" data-i18n="nav.download">相關檔案下載</a>
+        </div>
+      </nav>
+      <main id="content" tabindex="-1">
       <!-- 活動介紹區塊 -->
       <section id="about" class="content-section">
         <h2 class="section-title" data-i18n="section.about_title">
@@ -496,7 +86,7 @@
         </p>
         <p>
           <strong data-i18n="about.website_label">活動官網：</strong><br />
-          <a href="https://makerpro.cc/2024stitechday/" target="_blank"
+          <a href="https://makerpro.cc/2024stitechday/" target="_blank" rel="noopener noreferrer"
             >https://makerpro.cc/2024stitechday/</a
           >
         </p>
@@ -515,14 +105,14 @@
         </h2>
         <div class="row">
           <div class="col-md-6 text-center">
-            <img
+            <img width="1477" height="1108" loading="lazy"
               src="assets/images/III_Award_photo.jpg"
               alt="活動現場照片"
               class="img-inline"
             />
           </div>
           <div class="col-md-6 text-center">
-            <img
+            <img width="1200" height="1600" loading="lazy"
               src="assets/images/III_techday.jpg"
               alt="活動現場照片"
               class="img-inline"
@@ -540,23 +130,19 @@
           獲得<strong>資策會前瞻技術獎</strong>，肯定本系統於智慧城市應用之潛力。
         </p>
         <div class="text-center">
-          <img
+          <img width="523" height="389" loading="lazy"
             src="assets/images/III_award.png"
             alt="前瞻技術獎"
             class="img-inline"
-            style="max-width: 600px"
+            style="width: 600px"
           />
         </div>
         <p class="topspace" data-i18n="award.p2">
           刊登於<strong>資策會 STAR 軟體技術年報</strong>第 86–87 頁。
         </p>
         <div class="text-center">
-          <embed
-            src="assets/files/STAR軟體技術年報20241105.pdf#page=91"
-            width="100%"
-            height="600px"
-            type="application/pdf"
-          />
+          <a class="jump" href="assets/files/STAR軟體技術年報20241105.pdf#page=91" target="_blank" rel="noopener noreferrer" data-en="Open PDF ↗">開啟 PDF ↗</a>
+          <iframe loading="lazy" title="PDF" src="assets/files/STAR軟體技術年報20241105.pdf#page=91"></iframe>
         </div>
       </section>
 
@@ -583,20 +169,25 @@
             >
           </li>
           <li>
-            <a href="https://makerpro.cc/2024stitechday/" target="_blank"
-              >🔗 <span data-i18n="nav.download">活動官方網站</span></a
+            <a href="https://makerpro.cc/2024stitechday/" target="_blank" rel="noopener noreferrer"
+              >🔗 <span data-en="Event website">活動官方網站</span></a
             >
           </li>
           <li>
             <a
               href="https://www.iii.org.tw/zh-TW/news/newsroom/iii-news/fd3edaf7-54a3-4808-bb1c-48088c21b4ca"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               >📰 資策會新聞稿連結</a
             >
           </li>
         </ul>
       </section>
-    </main>
+      </main>
+    </div>
+    <div class="detail-wrap end-links">
+      <a href="index.html#education">← <span data-en="Education">學習經歷</span></a>
+      <a href="#top"><span data-en="Back to top">回到頂端</span> ↑</a>
+    </div>
 
     <!-- 頁尾 -->
     <footer id="footer">
@@ -629,11 +220,8 @@
     </footer>
 
     <!-- 🔄 更新 JavaScript 使用 Bootstrap 5 -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- i18next 初始化與語言切換 -->
     <script>
-      var resources = {
+      const detailCopy = {
         en: {
           translation: {
             title:
@@ -734,180 +322,7 @@
           },
         },
       };
-
-      i18next.init(
-        {
-          lng: "zh",
-          debug: false,
-          resources: resources,
-          interpolation: { escapeValue: false },
-        },
-        function (err, t) {
-          jqueryI18next.init(i18next, $);
-          $("body").localize();
-          setTimeout(function () {
-            processHTMLTags();
-          }, 100);
-
-          // 🎯 設置初始按鈕狀態
-          $("#btn-zh")
-            .removeClass("btn-outline-primary")
-            .addClass("btn-primary");
-          $("#btn-en")
-            .removeClass("btn-primary")
-            .addClass("btn-outline-primary");
-        }
-      );
-
-      // 🚀 完整的滾動效果 + 導覽active狀態更新
-      $(window).on("scroll", function () {
-        const scrollTop = $(window).scrollTop();
-        const navbar = $(".iii-navbar");
-
-        // 毛玻璃滾動效果
-        if (scrollTop > 50) {
-          navbar.addClass("scrolled");
-        } else {
-          navbar.removeClass("scrolled");
-        }
-
-        // 🎯 自動更新導覽active狀態
-        updateNavActiveState();
-      });
-
-      // 獲取當前最可見的區塊
-      function getCurrentSection() {
-        const scrollTop = $(window).scrollTop();
-        const windowHeight = $(window).height();
-        let currentSection = "";
-        let maxVisibility = 0;
-
-        // 檢查所有section
-        $("section[id]").each(function () {
-          const $section = $(this);
-          const sectionTop = $section.offset().top - 120;
-          const sectionBottom = sectionTop + $section.outerHeight();
-
-          // 計算區塊在視窗中的可見度
-          const visibleTop = Math.max(scrollTop, sectionTop);
-          const visibleBottom = Math.min(
-            scrollTop + windowHeight,
-            sectionBottom
-          );
-          const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-          const visibility =
-            visibleHeight / Math.min(windowHeight, $section.outerHeight());
-
-          if (visibility > maxVisibility && visibility > 0.3) {
-            maxVisibility = visibility;
-            currentSection = $section.attr("id");
-          }
-        });
-
-        return currentSection;
-      }
-
-      // 更新導覽列active狀態
-      function updateNavActiveState() {
-        const currentSection = getCurrentSection();
-
-        // 移除所有active狀態
-        $(".iii-navbar .nav-link").removeClass("active");
-
-        // 根據當前區塊設置active
-        if (currentSection) {
-          $(`.iii-navbar .nav-link[href="#${currentSection}"]`).addClass(
-            "active"
-          );
-        }
-      }
-
-      // 🎯 平滑滾動效果 + active狀態更新
-      $('a[href^="#"]').on("click", function (e) {
-        const target = $(this.getAttribute("href"));
-        if (target.length) {
-          e.preventDefault();
-
-          // 先更新導覽狀態
-          const sectionId = this.getAttribute("href").substring(1);
-          $(".iii-navbar .nav-link").removeClass("active");
-          $(this).addClass("active");
-
-          // 平滑滾動
-          $("html, body").animate(
-            {
-              scrollTop: target.offset().top - 100,
-            },
-            800,
-            "swing"
-          );
-        }
-      });
-
-      // 語言切換功能
-      $("#btn-en").on("click", function () {
-        i18next.changeLanguage("en", function () {
-          $("body").localize();
-          setTimeout(function () {
-            processHTMLTags();
-          }, 100);
-        });
-        // 更新按鈕樣式
-        $(this).removeClass("btn-outline-primary").addClass("btn-primary");
-        $("#btn-zh").removeClass("btn-primary").addClass("btn-outline-primary");
-      });
-
-      $("#btn-zh").on("click", function () {
-        i18next.changeLanguage("zh", function () {
-          $("body").localize();
-          setTimeout(function () {
-            processHTMLTags();
-          }, 100);
-        });
-        // 更新按鈕樣式
-        $(this).removeClass("btn-outline-primary").addClass("btn-primary");
-        $("#btn-en").removeClass("btn-primary").addClass("btn-outline-primary");
-      });
-
-      // 處理 HTML 標籤顯示問題
-      function processHTMLTags() {
-        $("[data-i18n]").each(function () {
-          const $this = $(this);
-          const text = $this.text();
-
-          if (text.includes("<strong>") && text.includes("</strong>")) {
-            const htmlContent = text
-              .replace(/&lt;strong&gt;/g, "<strong>")
-              .replace(/&lt;\/strong&gt;/g, "</strong>")
-              .replace(/<strong>/g, "<strong>")
-              .replace(/<\/strong>/g, "</strong>");
-            $this.html(htmlContent);
-          }
-
-          if (text.includes("<br>") || text.includes("<br />")) {
-            const htmlContent = text
-              .replace(/&lt;br&gt;/g, "<br>")
-              .replace(/&lt;br \/&gt;/g, "<br />")
-              .replace(/&lt;a href=/g, "<a href=")
-              .replace(/&gt;/g, ">")
-              .replace(/&lt;\/a&gt;/g, "</a>");
-            $this.html(htmlContent);
-          }
-        });
-      }
-
-      // 頁面載入完成後執行
-      $(document).ready(function () {
-        setTimeout(function () {
-          processHTMLTags();
-          updateNavActiveState(); // 🎯 初始化導覽狀態
-        }, 200);
-      });
-
-      // 頁面完全載入後也執行一次
-      $(window).on("load", function () {
-        updateNavActiveState();
-      });
     </script>
+    <script src="assets/js/detail.js"></script>
   </body>
 </html>
