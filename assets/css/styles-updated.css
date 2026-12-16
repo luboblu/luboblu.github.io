@@ -1847,6 +1847,32 @@ img {
   border-radius: 0;
 }
 
+.project-card a:has(.seminar-cover) {
+  height: auto;
+}
+
+.seminar-cover {
+  width: 100%;
+  height: auto;
+}
+
+.seminar-resources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px 14px;
+}
+
+.seminar-resources a {
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  color: #314b83;
+  font-size: 0.9rem;
+}
+
 .card-with-external-date .cert-date {
   background-color: #f9f9f9;
   padding: 15px;
