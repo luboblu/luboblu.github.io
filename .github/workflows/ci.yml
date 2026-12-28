@@ -39,6 +39,7 @@ jobs:
             --exclude "cdn-cgi"
             --exclude "makerpro\.cc/2024stitechday"
             --exclude "instagram\.com"
+            --exclude "^https://orcid\.org/0009-0008-3920-4760/?$"
             --exclude "github-readme-stats\.vercel\.app"
             --exclude "ghchart\.rshah\.org"
             --exclude "streak-stats\.demolab\.com"
